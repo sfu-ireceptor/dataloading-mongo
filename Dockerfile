@@ -9,8 +9,8 @@ RUN pip install -r /requirements.txt
 RUN apt-get update
 RUN apt-get install php8.4 -y
 RUN apt-get install php-dev -y
-# install MongoDB PHP extension - needs version 1.15.0
-RUN pecl install mongodb-1.15.0
+# install MongoDB PHP extension - needs version ^2.5
+RUN pecl install mongodb-2.5.10 
 RUN php -v
 RUN echo "extension=mongodb.so" >> /etc/php/8.4/cli/php.ini
 RUN curl -sS https://getcomposer.org/installer |php
